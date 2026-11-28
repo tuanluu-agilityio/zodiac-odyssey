@@ -37,7 +37,8 @@
   <section class="hero" aria-labelledby="hero-title">
     <figure class="dreamscape">
       <picture><source media="(max-width: 700px)" srcset="./src/art/oracle-mobile.webp"><img fetchpriority="high" alt="A marble head encircled by bronze planetary rings floats above a moonlit sea." width="1921" height="819" src="./src/art/oracle.webp"></picture>
-      <figcaption><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><i>The Tidal Oracle</i></figcaption>
+      <div class="projection" hidden aria-hidden="true"><div class="projection-disc"></div><div class="projection-orbit"></div></div>
+      <figcaption><i aria-live="polite">The Tidal Oracle</i></figcaption>
     </figure>
     <canvas class="sky" aria-hidden="true"></canvas>
     <div class="hero-layout"><div class="intro">
@@ -49,6 +50,11 @@
         <button class="wheel-open" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#orbit"/></svg><span>Open star wheel</span></button>
       </div>
     </div></div>
+    <div class="scene-controls" role="group" aria-label="Celestial scenes">
+      <button type="button" class="scene-prev" aria-label="Previous scene">‹</button>
+      <a class="scene-entry" href="#atlas">View atlas</a>
+      <button type="button" class="scene-next" aria-label="Next scene">›</button>
+    </div>
   </section>
   <nav class="sign-index" aria-label="Jump to a sign"><div></div></nav>
   <section id="atlas" class="atlas" aria-labelledby="atlas-title">

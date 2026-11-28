@@ -2,7 +2,7 @@ import { elements, findSign, neighbor, signs } from './signs.js';
 import { drawSky } from './sky.js';
 import { setupLocale, tr, name, art, landscape, dates, elementName, modeName, rulerName, details } from './locale.js';
 import { renderLeo } from './leo.js';
-import { setupAudio } from './audio.js';
+import { setupAudio, setSoundscape, playStar } from './audio.js';
 const wheel = document.querySelector('.wheel');
 const caption = document.querySelector('.wheel-caption p');
 const grid = document.querySelector('.sign-grid');
@@ -54,6 +54,35 @@ wheel.addEventListener('pointerleave',() => updateCaption());
 wheel.addEventListener('focusin', e => updateCaption(e.target.closest('.wheel-sign')));
 wheel.addEventListener('focusout', () => updateCaption());
 const hero = document.querySelector('.hero');
+const projection = hero.querySelector('.projection');
+const sceneEntry = hero.querySelector('.scene-entry');
+let scene = 0;
+function renderScene() {
+  const sign = signs[scene - 1];
+  const disc = projection.querySelector('.projection-disc');
+  projection.hidden = !sign;
+  hero.classList.toggle('projecting', Boolean(sign));
+  hero.querySelector('.dreamscape picture').hidden = Boolean(sign);
+  hero.querySelector('figcaption i').textContent = sign ? details(sign).title : tr('The Tidal Oracle','Nhà tiên tri thủy triều');
+  sceneEntry.href = sign ? '#sign/' + sign.id : '#atlas';
+  sceneEntry.textContent = sign ? name(sign) : tr('View atlas','Xem bản đồ');
+  if (sign) {
+    projection.style.setProperty('--glow',sign.color);
+    disc.style.backgroundImage = 'url("' + landscape(sign) + '")';
+    disc.innerHTML = constellationOverlay(sign);
+  }
+}
+function stepScene(step) {
+  scene = (scene + step + signs.length + 1) % (signs.length + 1);
+  renderScene();
+  setSoundscape(signs[scene - 1]?.element);
+}
+hero.querySelector('.scene-prev').onclick = () => stepScene(-1);
+hero.querySelector('.scene-next').onclick = () => stepScene(1);
+function constellationOverlay(sign) {
+  const points = sign.stars.map(star => star.x + ',' + star.y).join(' ');
+  return `<svg class="celestial-trace" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polyline points="${points}" pathLength="1"/>${sign.stars.map(star => `<circle cx="${star.x}" cy="${star.y}" r="1.1"/>`).join('')}</svg>`;
+}
 drawSky(hero.querySelector('canvas'), motion);
 drawSky(document.querySelector('.element-preview canvas'), motion);
 
@@ -63,6 +92,7 @@ filters.addEventListener('click', e => {
   const button = e.target.closest('button');
   if (!button) return;
   filter = button.dataset.element;
+  setSoundscape(filter);
   if (findSign(location.hash)) location.hash = 'atlas';
   else renderGrid();
 });
@@ -88,6 +118,7 @@ function renderGrid() {
   grid.innerHTML = signs.filter(s => filter === 'All' || s.element === filter).map(s => `
     <a class="sign-tile" href="#sign/${s.id}" data-element="${s.element}">
       <img loading="lazy" decoding="async" src="${landscape(s)}" width="358" height="358" alt="">
+      ${constellationOverlay(s)}
       <span class="tile-element"><i></i>${elementName(s.element)}</span>
       <span class="tile-caption"><strong>${name(s)}</strong><small>${dates(s)}</small></span>
       <span class="tile-symbol glyph" aria-hidden="true">${s.symbol}&#xfe0e;</span>
@@ -103,6 +134,8 @@ function renderChart(sign) {
 function renderRoute(animate) {
   const sign = findSign(location.hash);
   renderGrid();
+  const atHome = !location.hash || location.hash === '#home';
+  setSoundscape(sign?.element ?? (atHome ? signs[scene - 1]?.element : filter));
   updateCaption();
   const sectionHash = sign ? '#atlas' : location.hash || '#home';
   for (const link of document.querySelectorAll('.header nav a')) {
@@ -150,6 +183,7 @@ dossier.addEventListener('click',e => {
   if (!button) return;
   for (const star of dossier.querySelectorAll('.star')) star.setAttribute('aria-pressed',star === button);
   dossier.querySelector('.star-label').textContent = button.getAttribute('aria-label');
+  playStar(Number(button.dataset.star));
 });
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#sign/"]');
@@ -157,6 +191,7 @@ document.addEventListener('click', event => {
 });
 window.addEventListener('hashchange',() => renderRoute(true));
 setupLocale(() => {
+  renderScene();
   for (const [index,link] of [...wheel.querySelectorAll('a')].entries()) {
     link.ariaLabel = name(signs[index]);
     link.querySelector('small').textContent = signs[index].vi.split(' ').map(word=>word[0]).join('');

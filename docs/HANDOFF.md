@@ -1,6 +1,14 @@
 ﻿# Zodiac Odyssey handoff
 
-## Current release · Surreal observatory
+## Celestial projections and elemental audio
+
+The hero's previous and next controls cycle through the Tidal Oracle and twelve illustrated sign projections. Each sign uses its atlas artwork and schematic star coordinates. The central link opens its dossier. Atlas tiles reveal their star paths on hover or keyboard focus. Both languages use the same navigation and the existing hash URLs.
+
+Ambience starts muted. After activation, stereo tones and filtered noise change with the elemental scene, filter or sign. Selecting a chart star sounds a short panned note. The saved volume controls the whole mix.
+
+Verification for this update used a V8 harness. The 13 existing date and route cases passed. In English and Vietnamese all twelve scene links, names, artwork paths, star counts, element selections and navigation wraparound passed. Audio control tests used a mock AudioContext to exercise muted startup, playback, four elemental selections, star notes, language switching, muting and resuming. Windows execution was unavailable. The production build, rendered layouts and an audible listening pass still need verification for this update.
+
+## Earlier release · Surreal observatory
 
 The landing scene shows the Tidal Oracle suspended over a night sea. An illustrated atlas and a horizontal index both lead to the twelve existing sign URLs. The star wheel opens in a native dialog and initializes WebGL on first use. Escape returns focus to the opener. Selecting a sign closes the dialog and brings its heading into focus. The earlier engraved portraits still illustrate the star charts and myth readings. The solar Leo chapter retains its original narrative.
 

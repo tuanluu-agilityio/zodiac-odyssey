@@ -34,7 +34,6 @@ const labels = {
   '.intro-copy': ['Journey through the twelve signs, where ancient myths and distant stars share the same sky.','Du hành qua mười hai cung hoàng đạo, nơi mỗi chòm sao mang theo một câu chuyện thần thoại.'],
   '.primary span': ['Explore the atlas','Khám phá bản đồ'],
   '.wheel-open span': ['Open star wheel','Mở vòng hoàng đạo'],
-  '.dreamscape figcaption i': ['The Tidal Oracle','Nhà tiên tri thủy triều'],
   '.atlas > .eyebrow b': ['The twelve signs','Mười hai cung'],
   '#wheel-title': ['The star wheel','Vòng hoàng đạo'],
   '.leo-link-label': ['Explore the Leo chapter','Khám phá cung Sư Tử'],
@@ -51,6 +50,10 @@ function staticCopy() {
   document.querySelector('.sign-index').ariaLabel = tr('Jump to a sign','Đi đến một cung');
   document.querySelector('.wheel').ariaLabel = tr('Interactive zodiac wheel','Vòng hoàng đạo tương tác');
   document.querySelector('.wheel-close').ariaLabel = tr('Close star wheel','Đóng vòng hoàng đạo');
+  document.querySelector('.scene-controls').ariaLabel = tr('Celestial scenes','Các cảnh trời sao');
+  document.querySelector('.scene-prev').ariaLabel = tr('Previous scene','Cảnh trước');
+  document.querySelector('.scene-next').ariaLabel = tr('Next scene','Cảnh sau');
+  document.title = tr('Zodiac Odyssey — A Celestial Atlas','Zodiac Odyssey — Bản đồ hoàng đạo');
   document.querySelector('.filters').ariaLabel = tr('Filter by element','Lọc theo nguyên tố');
 }
 const rhythms = {
