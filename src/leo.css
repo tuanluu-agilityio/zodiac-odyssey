@@ -1,0 +1,250 @@
+﻿/* The Leo chapter lives inside the existing hash-routed dossier. */
+.dossier:has(> .leo-experience) {
+  display: block;
+  padding: 0;
+  border-color: #96714b78;
+  background: #100e18;
+}
+
+.leo-experience {
+  --chapter-gutter: clamp(1.3rem, 5vw, 5rem);
+  --chapter-gold: #efc98c;
+  --chapter-rule: #cd9d6440;
+  --chapter-text: #ded8d6;
+  overflow: hidden;
+  color: var(--chapter-text);
+}
+
+.leo-opening {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: clamp(27rem, 39vw, 37rem);
+  padding: clamp(2rem, 4.8vw, 4.6rem) var(--chapter-gutter);
+  overflow: hidden;
+  background: #14101a;
+}
+
+.leo-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("./art/leo-feature.webp"), url("./art/leo.webp");
+  background-size: cover, auto 100%;
+  background-repeat: no-repeat;
+  background-position: center, right center;
+  animation: leo-arrival 1.05s cubic-bezier(.2,.65,.3,1) both;
+}
+
+.leo-opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #0c0b13f5 0%, #0e0c15d9 26%, #0e0b1250 53%, transparent 75%),
+              linear-gradient(0deg, #100d18af 0%, transparent 35%);
+}
+
+@keyframes leo-arrival {
+  from { transform: scale(1.055); opacity: .5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.leo-back {
+  position: absolute;
+  top: 1.3rem;
+  left: var(--chapter-gutter);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .7rem;
+  border: 1px solid #e4c59a57;
+  color: #efe2cc;
+  background: #100e19b5;
+  font-size: .85rem;
+}
+
+.leo-opening-copy { max-width: 30rem; }
+.leo-experience .leo-kicker {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0 0 .85rem;
+  color: var(--chapter-gold);
+  font: 600 .78rem/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+.leo-kicker .glyph { font-size: 1.8rem; line-height: 1; }
+
+.leo-experience .leo-opening h3 {
+  width: fit-content;
+  margin: 0 0 .8rem;
+  color: #fff1d6;
+  font: 500 clamp(5rem, 8.5vw, 8.5rem)/1.02 var(--serif);
+  letter-spacing: -.055em;
+}
+
+.leo-experience .leo-lead {
+  max-width: 29ch;
+  margin: 0;
+  color: #ece1d7;
+  font: 500 clamp(1.28rem, 1.9vw, 1.7rem)/1.32 var(--serif);
+}
+
+.leo-experience .leo-facts {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1.1fr;
+  gap: 0;
+  margin: 0;
+  padding: 1.3rem var(--chapter-gutter);
+  border-block: 1px solid var(--chapter-rule);
+  background: #19131b;
+}
+
+.leo-experience .leo-facts div {
+  min-width: 0;
+  border: 0;
+  padding: 0 clamp(.35rem, 1.7vw, 1.7rem);
+}
+.leo-experience .leo-facts div:first-child { padding-left: 0; }
+.leo-experience .leo-facts div + div { border-left: 1px solid var(--chapter-rule); }
+.leo-facts dt {
+  color: #c5b5a8;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+.leo-facts dd {
+  margin: .3rem 0 0;
+  color: #f7e4c6;
+  font: 600 clamp(1.15rem, 2vw, 1.65rem)/1.2 var(--serif);
+}
+
+.leo-sky, .leo-myth, .leo-reading {
+  padding: clamp(2rem, 4.4vw, 4rem) var(--chapter-gutter);
+  border-bottom: 1px solid var(--chapter-rule);
+}
+
+.leo-sky, .leo-myth {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.leo-experience h4 {
+  margin: .35rem 0 .9rem;
+  color: #f5e8cf;
+  font: 500 clamp(2.2rem, 3.4vw, 3.6rem)/1.08 var(--serif);
+  letter-spacing: -.025em;
+}
+.leo-experience p { line-height: 1.65; }
+.leo-experience .leo-source {
+  display: inline-block;
+  color: var(--chapter-gold);
+  font-size: .91rem;
+  text-decoration: underline;
+  text-decoration-color: #d1a56b8f;
+  text-underline-offset: .27em;
+}
+.leo-chart { min-width: 0; }
+.leo-chart .chart {
+  width: 100%;
+  aspect-ratio: 1.7;
+  min-height: 225px;
+  overflow: hidden;
+  background-color: #0d0e1b;
+  background-image: radial-gradient(ellipse at 40% 52%, #4432554f, transparent 65%),
+                    repeating-radial-gradient(circle at 48% 43%, transparent 0 39px, #e3bd8b16 39px 40px),
+                    linear-gradient(45deg, #171423, #0b0c17);
+  border-color: #b58a5b63;
+}
+.leo-chart .chart::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .72;
+  background: radial-gradient(circle, #f6efdb 0 .65px, transparent .95px) 0 0 / 57px 73px,
+              radial-gradient(circle, #d6c9dc 0 .5px, transparent .8px) 17px 39px / 89px 61px;
+}
+.leo-chart .star {
+  display: grid;
+  place-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff2cc;
+  font-size: 1rem;
+}
+.leo-chart .star:hover, .leo-chart .star[aria-pressed=true] {
+  border: 1px solid #e8c07ac4;
+  background: #322530;
+  color: #ffe3a0;
+}
+.leo-chart .star-label {
+  margin: .65rem 0 .15rem;
+  color: var(--chapter-gold);
+  font-size: .95rem;
+}
+.leo-chart .chart-note { color: #b7aebb; }
+.leo-myth { align-items: start; background: #17121c; }
+.leo-myth p:first-child { margin-top: 0; }
+.leo-reading-heading { display: flex; align-items: center; gap: 1rem; }
+.solar-mark { flex: none; width: 45px; color: var(--chapter-gold); }
+.leo-reading-heading h4 { margin: 0; }
+.leo-reading-heading .leo-kicker { margin: 0; }
+.leo-reading-intro { max-width: 74ch; }
+.leo-interpretations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: 2rem;
+}
+.leo-interpretations section { border-top: 1px solid var(--chapter-rule); }
+.leo-interpretations h5 {
+  margin: 1rem 0 .55rem;
+  color: #f4dbb2;
+  font: 600 1.5rem/1.2 var(--serif);
+}
+.leo-interpretations p { margin: 0; }
+.leo-pages { padding: 1.2rem var(--chapter-gutter); border: 0; }
+.leo-pages a { display: block; font: 600 1.4rem/1.3 var(--serif); }
+.leo-pages a:last-child { text-align: right; }
+.leo-pages small { margin-bottom: .25rem; font: 500 .78rem/1.5 var(--sans); }
+
+@media (max-width: 720px) {
+  .leo-sky, .leo-myth, .leo-interpretations { grid-template-columns: 1fr; }
+  .leo-chart { margin-top: 1.25rem; }
+  .leo-facts dt { font-size: .8rem; }
+}
+
+@media (max-width: 520px) {
+  .leo-opening {
+    min-height: 30rem;
+    padding-bottom: 1.6rem;
+  }
+  .leo-opening::before {
+    background-size: auto 82%, auto 66%;
+    background-position: 76% top, center top;
+  }
+  .leo-opening::after {
+    background: linear-gradient(0deg, #100e18 0%, #100e18f5 17%, #100e189e 43%, #100e180d 73%);
+  }
+  .leo-experience .leo-opening h3 { font-size: clamp(4.6rem, 19vw, 6rem); }
+  .leo-experience .leo-facts {
+    grid-template-columns: 1.15fr .85fr;
+    row-gap: 1rem;
+  }
+  .leo-experience .leo-facts div { padding: 0 1rem; }
+  .leo-experience .leo-facts div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .leo-experience .leo-facts div:nth-child(even) { padding-right: 0; }
+  .leo-interpretations { gap: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leo-opening::before { animation: none; }
+}
+
+
